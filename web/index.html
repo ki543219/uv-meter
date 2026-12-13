@@ -67,6 +67,8 @@ canvas{width:100%;display:block}
 .switch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:14px}
 .switch input{width:20px;height:20px}
 .foot{margin-top:18px;text-align:center}
+.src{font-size:11px;color:#64748b;line-height:1.5}
+.src a{color:#94a3b8}
 .demo{margin-top:24px;width:100%;max-width:380px;border:1px dashed #475569;border-radius:16px;padding:14px;font-size:13px;color:#94a3b8}
 .demo b{color:#e2e8f0;font-weight:600}
 .demo input[type=range]{width:100%;margin:8px 0 4px}
@@ -92,6 +94,7 @@ canvas{width:100%;display:block}
    <div class="wxs"><span class="ic" id="wic">🌐</span><span class="t" id="wt">-</span></div>
    <div class="d" id="wd">날씨 불러오는 중</div>
    <div class="d" id="wpop2"></div>
+   <div class="src">날씨 <a href="https://open-meteo.com/">Open-Meteo.com</a></div>
   </div>
  </div>
  <button class="btn" id="locnote" style="display:none;font-size:13px;padding:9px">📍 아직 위치를 안 정했어요 (지금은 서울 기준) · 눌러서 정하기</button>
@@ -107,6 +110,7 @@ canvas{width:100%;display:block}
  <div class="ch"><b>👕 오늘의 옷차림</b><span id="ofeel"></span></div>
  <div class="outfit" id="of">-</div>
  <div class="items" id="ofi"></div>
+ <div class="src" style="margin-top:8px">체감온도·비 확률: <a href="https://open-meteo.com/">Open-Meteo.com</a></div>
 </div>
 
 <!-- 시간별 UV 예보 -->
@@ -114,6 +118,7 @@ canvas{width:100%;display:block}
  <div class="ch"><b>☀️ 오늘 시간별 UV 예보</b><span id="sunset"></span></div>
  <div style="font-size:14px;margin-bottom:10px" id="strong">-</div>
  <canvas id="hc" style="height:110px"></canvas>
+ <div class="src" style="margin-top:6px">UV 예보·일출·일몰: <a href="https://open-meteo.com/">Open-Meteo.com</a></div>
 </div>
 
 <div class="scale"><div style="background:#22c55e"></div><div style="background:#eab308"></div><div style="background:#f97316"></div><div style="background:#ef4444"></div><div style="background:#a855f7"></div></div>
@@ -163,6 +168,7 @@ canvas{width:100%;display:block}
   <div class="stat"><div class="k">예보 UV (오늘 최고)</div><div class="v" id="wuvm">-</div></div>
  </div>
  <div class="muted" style="margin-top:8px" id="wsrc"></div>
+ <div class="src" style="margin-top:4px">날씨 <a href="https://open-meteo.com/">Open-Meteo.com</a> · 동네 이름 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</div>
 </div>
 
 <!-- 최근 1분 -->
@@ -193,8 +199,11 @@ canvas{width:100%;display:block}
 </div>
 
 <div class="foot muted">이 기기의 값은 공장 보정이 안 된 센서의 참고용 측정값이에요.<br>
- 날씨 정보: <a href="https://open-meteo.com/" style="color:#94a3b8">Open-Meteo.com</a> (CC BY 4.0)<br>
- 지도·동네 이름: © <a href="https://www.openstreetmap.org/copyright" style="color:#94a3b8">OpenStreetMap</a> contributors</div>
+ <span class="src">
+ 날씨 정보: <a href="https://open-meteo.com/">Open-Meteo.com</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 라이선스.
+ 화면에는 값을 반올림하고 시간별로 요약해서 보여줘요.<br>
+ 지도·동네 이름: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a> 라이선스<br>
+ 지도 표시: <a href="https://leafletjs.com/">Leaflet</a> (BSD-2)</span></div>
 </div>
 
 <!-- ===== 미리보기 전용 (실제 기기에서는 자동으로 사라져요) ===== -->
@@ -484,14 +493,23 @@ $('locbtn').onclick = async () => {
  } catch (e) { $('maploading').style.display = 'none'; $('mapfail').style.display = 'block'; }
 };
 $('mapno').onclick = () => $('locpanel').style.display = 'none';
-// 위도·경도 → 동네 이름 (OpenStreetMap)
+// 위도·경도 → 동네 이름 (OpenStreetMap Nominatim)
+// 이용 규칙: 1초에 1번 이하, 결과는 저장해서 같은 곳은 다시 묻지 않기, 사용자가 누를 때만 요청
+let lastGeo = 0;
 async function placeName(lat, lon, fallback){
+ const key = lat.toFixed(3) + ',' + lon.toFixed(3), cache = getJ('geo', {});
+ if (cache[key]) return cache[key];
+ const wait = lastGeo + 1100 - Date.now(); if (wait > 0) await new Promise(r => setTimeout(r, wait));
+ lastGeo = Date.now();
  try {
   const j = await getJSON(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=16&accept-language=ko&lat=${lat}&lon=${lon}`, {}, 5000);
   const a = j.address || {};
   const parts = [a.borough || a.city_district || a.county || a.city || a.town, a.quarter || a.suburb || a.neighbourhood || a.village || a.hamlet];
   const nm = [...new Set(parts.filter(Boolean))].join(' ');
-  return nm || fallback;
+  if (!nm) return fallback;
+  const keys = Object.keys(cache); if (keys.length > 50) delete cache[keys[0]];   // 최근 50곳만 기억
+  cache[key] = nm; setJ('geo', cache);
+  return nm;
  } catch (e) { return fallback; }
 }
 $('mapok').onclick = async () => {

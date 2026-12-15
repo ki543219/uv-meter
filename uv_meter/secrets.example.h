@@ -16,3 +16,6 @@
 
 // 비상용 와이파이(UV-Meter) 비밀번호 - 8자 이상, 나만 아는 값으로 바꾸세요
 #define AP_PASS       "12345678"
+
+// MFDS functional-cosmetics API key (data.go.kr, URL-encoded form)
+#define MFDS_KEY "your-data-go-kr-key"

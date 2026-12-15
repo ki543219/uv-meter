@@ -9,9 +9,9 @@
 :root{--c:#22c55e}
 *{box-sizing:border-box;margin:0}
 html{word-break:keep-all;overflow-wrap:break-word}
-body{font-family:-apple-system,system-ui,sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:calc(20px + env(safe-area-inset-top)) 16px 32px;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,system-ui,sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:12px 16px 90px;-webkit-tap-highlight-color:transparent}
 .wrap{width:100%;max-width:380px;display:flex;flex-direction:column;align-items:center}
-.top{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#94a3b8}
+.top{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#94a3b8;position:sticky;top:0;z-index:60;background:#0f172a;padding:calc(8px + env(safe-area-inset-top)) 0 8px;box-shadow:0 6px 10px -6px rgba(0,0,0,.6)}
 .top h1{font-size:14px;font-weight:600;letter-spacing:.15em;color:#94a3b8}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:6px;vertical-align:middle}
 .dot.off{background:#ef4444}
@@ -57,9 +57,42 @@ body{font-family:-apple-system,system-ui,sans-serif;background:#0f172a;color:#e2
 .row2{display:flex;gap:8px}
 .row2 .btn{flex:1}
 .muted{font-size:12px;color:#64748b;line-height:1.5}
-.outfit{font-size:17px;font-weight:600;line-height:1.5}
+.oftiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.oftiles div{background:#0f172a;border-radius:12px;padding:10px 4px;text-align:center;font-size:13px;color:#cbd5e1}
+.oftiles .e{display:block;font-size:34px;line-height:1.2;margin-bottom:4px}
+.oftiles .msg{grid-column:1/-1;font-size:14px}
+.ofband{display:flex;gap:3px;margin-top:10px}
+.ofband div{flex:1;text-align:center;font-size:10px;color:#64748b;padding-top:6px;border-top:5px solid #334155;border-radius:2px;line-height:1.3}
+.ofband div.on{color:#e2e8f0;font-weight:700}
 .items{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.due{color:#f97316;font-weight:700}
+.tm{display:flex;flex-direction:column;align-items:center}
+.tring{position:relative;width:150px;height:150px}
+.tring svg{transform:rotate(-90deg)}
+#tarc{transition:stroke .4s}
+.tval{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tnum{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.tlbl{font-size:12px;color:#94a3b8;margin-top:2px}
+.tmsg{margin-top:10px;font-size:17px;font-weight:700;text-align:center}
+.pill{position:sticky;top:calc(50px + env(safe-area-inset-top));z-index:50;margin-top:10px;border:0;border-radius:999px;padding:9px 16px;font-size:15px;font-weight:700;color:#0f172a;background:#22c55e;box-shadow:0 4px 14px rgba(0,0,0,.4);font-variant-numeric:tabular-nums;cursor:pointer}
+.stbtn{border:1px solid #334155;background:#1e293b;color:#94a3b8;font:inherit;font-size:12px;border-radius:999px;padding:4px 10px;cursor:pointer}
+.stbtn .q{font-size:11px}
+.fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:70;width:52px;height:52px;border-radius:50%;border:1px solid #475569;background:#1e293b;color:#e2e8f0;font-size:26px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.5);cursor:pointer}
+.fab:active{background:#334155}
+.sheet{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+.sbox{width:100%;max-width:420px;max-height:90vh;overflow:auto;background:#1e293b;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.ledrow{display:flex;gap:12px;align-items:flex-start;background:#0f172a;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px;line-height:1.5;color:#cbd5e1}
+.ledrow b{color:#e2e8f0}
+.ledrow .li{font-size:22px;flex:none;width:34px;text-align:center}
+.note{width:100%;margin-top:10px;background:#1e293b;border-left:4px solid #b45309;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.5;color:#e2e8f0}
+.alert{width:100%;margin-top:12px;border-radius:18px;padding:20px 16px 16px;text-align:center;background:#1e293b;border:2px solid var(--ac,#22c55e)}
+.alert .aic{font-size:48px;line-height:1}
+.alert .att{font-size:22px;font-weight:800;margin-top:8px;color:var(--ac,#22c55e)}
+.alert .asub{font-size:14px;color:#cbd5e1;margin-top:6px;line-height:1.5}
+.alert .btn.pri{background:var(--ac,#22c55e)}
+.inp{display:block;width:100%;background:#0f172a;border:1px solid #334155;border-radius:10px;color:#e2e8f0;font:inherit;font-size:16px;padding:10px;margin-top:8px;resize:vertical}
+.ssres .big{font-size:22px;font-weight:700}
+.ssres .wait{margin-top:8px;font-size:15px;line-height:1.5}
+.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600;background:#0f172a}
 canvas{width:100%;display:block}
 #map{height:280px;border-radius:12px;overflow:hidden;background:#0f172a}
 .cities{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -75,7 +108,26 @@ canvas{width:100%;display:block}
 .demo label{display:flex;align-items:center;gap:8px;margin-top:8px;cursor:pointer}
 </style></head><body><div class="wrap">
 
-<div class="top"><span><span class="dot" id="st"></span><span id="stt">연결 중</span></span><h1>UV METER</h1><span id="clock"></span></div>
+<div class="top"><button class="stbtn" data-led><span class="dot" id="st"></span><span id="stt">연결 중</span> <span class="q">💡</span></button><h1>UV METER</h1><span id="clock"></span></div>
+<button id="reload" class="fab" aria-label="새로고침">↻</button>
+<div class="sheet" id="ledsheet" style="display:none"><div class="sbox">
+ <div class="ch"><b>💡 보드 불빛(LED) 보는 법</b></div>
+ <div class="muted" style="margin-bottom:10px">XIAO 보드 위의 <b>작은 주황색 불</b>을 보면 화면이 안 열릴 때도 원인을 알 수 있어요.</div>
+ <div class="ledrow"><span class="li">⚫</span><div><b>꺼져 있음</b><br>전원이 안 들어와요. 보조배터리가 꺼졌거나 케이블이 빠졌는지 확인해 주세요.</div></div>
+ <div class="ledrow"><span class="li">🟠</span><div><b>계속 켜져 있음</b><br>와이파이를 찾는 중이에요. 10초쯤 기다려 주세요.</div></div>
+ <div class="ledrow"><span class="li">🟠</span><div><b>1초마다 깜빡</b><br>밖(실외) 모드예요. 폰을 'UV-Meter' 와이파이에 연결하고 192.168.0.200으로 들어가 주세요.</div></div>
+ <div class="ledrow"><span class="li">✨</span><div><b>2초마다 한 번 반짝</b><br>집 와이파이에 연결됐어요. 화면이 안 열리면 폰도 집 와이파이에 있는지 확인해 주세요.</div></div>
+ <div class="ledrow"><span class="li">✨✨</span><div><b>2초마다 두 번 반짝</b><br>연결은 정상인데 센서 선이 헐거워요. 선을 눌러 확인해 주세요.</div></div>
+ <div class="muted" id="lednow" style="margin-top:10px"></div>
+ <button class="btn pri" id="ledclose">닫기</button>
+</div></div>
+<button class="pill" id="sunpill" style="display:none"></button>
+<div class="alert" id="sunalert" style="display:none">
+ <div class="aic" id="aic"></div>
+ <div class="att" id="att"></div>
+ <div class="asub" id="asub"></div>
+ <div class="row2"><button class="btn pri" id="abtn"></button><button class="btn" id="ax" style="flex:0 0 32%">닫기</button></div>
+</div>
 
 <!-- 첫 화면: 자외선 + 날씨 -->
 <div class="card">
@@ -94,6 +146,7 @@ canvas{width:100%;display:block}
    <div class="wxs"><span class="ic" id="wic">🌐</span><span class="t" id="wt">-</span></div>
    <div class="d" id="wd">날씨 불러오는 중</div>
    <div class="d" id="wpop2"></div>
+   <div class="d" id="dust1"></div>
    <div class="src">날씨 <a href="https://open-meteo.com/">Open-Meteo.com</a></div>
   </div>
  </div>
@@ -101,16 +154,17 @@ canvas{width:100%;display:block}
  <div class="seg"><button id="mAdj" class="on">보정값</button><button id="mRaw">원본</button></div>
  <div class="muted" id="modeTip" style="margin-top:8px;text-align:center"></div>
 </div>
+<div class="warn" id="diag"></div>
 <div class="warn" id="warn"></div>
 <div class="tip" id="tip">잠시만 기다려 주세요</div>
+<div class="note" id="note" style="display:none"></div>
 <div class="chips" id="chips"></div>
 
-<!-- 옷차림 -->
+<!-- 최근 1분 -->
 <div class="card">
- <div class="ch"><b>👕 오늘의 옷차림</b><span id="ofeel"></span></div>
- <div class="outfit" id="of">-</div>
- <div class="items" id="ofi"></div>
- <div class="src" style="margin-top:8px">체감온도·비 확률: <a href="https://open-meteo.com/">Open-Meteo.com</a></div>
+ <div class="ch"><b>최근 1분</b><span id="mv">- mV</span></div>
+ <canvas id="cv" style="height:120px"></canvas>
+ <div class="muted" style="margin-top:4px">센서 전압(mV) 기준이에요. 작은 변화도 보이게 값 범위에 맞춰 자동으로 확대돼요.</div>
 </div>
 
 <!-- 시간별 UV 예보 -->
@@ -124,24 +178,67 @@ canvas{width:100%;display:block}
 <div class="scale"><div style="background:#22c55e"></div><div style="background:#eab308"></div><div style="background:#f97316"></div><div style="background:#ef4444"></div><div style="background:#a855f7"></div></div>
 <div class="sl"><span>낮음 0-2</span><span>보통 3-5</span><span>높음 6-7</span><span>매우높음 8-10</span><span>위험 11+</span></div>
 
+<!-- 옷차림 -->
+<div class="card">
+ <div class="ch"><b>👕 오늘의 옷차림</b><span id="ofeel"></span></div>
+ <div class="oftiles" id="of"></div>
+ <div class="ofband" id="ofband"></div>
+ <div class="items" id="ofi"></div>
+ <div class="src" style="margin-top:8px">체감온도·비 확률: <a href="https://open-meteo.com/">Open-Meteo.com</a></div>
+</div>
+
 <!-- 오늘 기록 -->
 <div class="card">
  <div class="ch"><b>오늘의 자외선</b><button class="btn sm" id="reset">기록 초기화</button></div>
+ <div class="seg" style="margin:0 0 10px"><button id="cBurn">☀️ UV 지수</button><button id="cPig">🌤️ UVA 포함</button></div>
  <div class="grid">
   <div class="stat"><div class="k">오늘 최고</div><div class="v" id="mx">-</div><div class="s" id="mxt">아직 기록 없음</div></div>
-  <div class="stat"><div class="k">받은 자외선 양</div><div class="v" id="dose">0.0</div><div class="s">SED (참고값)</div></div>
+  <div class="stat"><div class="k" id="dosek">받은 자외선 양</div><div class="v" id="dose">0.0</div><div class="s" id="doseu">SED (참고값)</div></div>
  </div>
  <div class="bar"><i id="doseb"></i></div>
  <div class="muted" style="margin-top:6px" id="dosetip">보통 피부는 약 2~3 SED부터 붉어질 수 있어요.</div>
- <div class="muted" style="margin-top:4px">이 페이지를 열어 둔 동안만 쌓여요. 기록은 보정값 기준이에요.</div>
+ <div class="muted" style="margin-top:4px" id="dosebase">이 페이지를 열어 둔 동안만 쌓여요. 기록은 보정값 기준이에요.</div>
 </div>
 
-<!-- 선크림 타이머 -->
-<div class="card">
- <div class="ch"><b>🧴 선크림 타이머</b><span id="suns">-</span></div>
- <div class="bar"><i id="sunb"></i></div>
- <button class="btn pri" id="sunbtn">방금 선크림 발랐어요</button>
- <div class="muted" style="margin-top:8px">밖에 있을 땐 2시간마다 다시 바르는 게 좋아요.</div>
+<!-- 선크림: 바른 뒤 외출 타이머 + 내 선크림 종류 -->
+<div class="card" id="suncard">
+ <div class="ch"><b>🧴 선크림 타이머</b><span id="sstype"></span></div>
+ <div class="tm" id="tm">
+  <div class="tring">
+   <svg width="150" height="150"><circle cx="75" cy="75" r="64" fill="none" stroke="#0f172a" stroke-width="10"/>
+    <circle id="tarc" cx="75" cy="75" r="64" fill="none" stroke="#22c55e" stroke-width="10" stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="0"/></svg>
+   <div class="tval"><div class="tnum" id="tnum">--:--</div><div class="tlbl" id="tlbl">아직 안 발랐어요</div></div>
+  </div>
+  <div class="tmsg" id="tmsg">선크림을 바르고 아래 버튼을 눌러 주세요.</div>
+  <div class="muted" id="tsub" style="text-align:center;margin-top:4px"></div>
+ </div>
+ <div class="row2"><button class="btn pri" id="sunbtn">방금 발랐어요</button><button class="btn" id="sunoff" style="display:none;flex:0 0 30%">끄기</button></div>
+ <details id="ssbox" style="margin-top:14px"><summary class="muted" style="cursor:pointer" id="sssum">내 선크림 종류 정하기 (기다리는 시간이 달라져요)</summary>
+ <div id="ssres" class="ssres" style="display:none;margin-top:10px"></div>
+ <div id="ssform">
+  <div id="sshist" style="display:none">
+   <div class="muted">전에 쓴 선크림에서 고르기</div>
+   <div class="items" id="sshlist" style="margin-top:6px"></div>
+   <div class="muted" style="margin-top:12px">새 선크림 등록하기</div>
+  </div>
+  <div class="muted"><b>①</b> 제품 이름을 적어요</div>
+  <input id="ssname" class="inp" placeholder="예: 라운드랩 자작나무 수분 선크림" autocomplete="off">
+  <div class="row2" style="margin-top:8px">
+   <select id="ssspf" class="inp" style="margin:0"><option value="">SPF 모름</option><option>SPF15</option><option>SPF30</option><option>SPF35</option><option>SPF40</option><option>SPF50</option><option>SPF50+</option></select>
+   <select id="sspa" class="inp" style="margin:0"><option value="">PA 모름</option><option>PA+</option><option>PA++</option><option>PA+++</option><option>PA++++</option></select>
+  </div>
+  <div class="muted" style="margin-top:4px">SPF는 타는 것(UVB), PA는 색소·노화(UVA)를 막는 정도예요. 제품 앞면에 적혀 있어요.</div>
+  <button class="btn" id="ssgo">🔎 구글에서 전성분 찾기</button>
+  <div class="muted" style="margin-top:12px"><b>②</b> 열린 검색 결과에서 전성분을 복사해 와요.
+   쇼핑몰 상품 페이지의 '상품정보 제공고시' → '모든 성분' 칸에 있어요.</div>
+  <textarea id="ssing" class="inp" rows="4" placeholder="여기에 전성분을 붙여넣어 주세요"></textarea>
+  <button class="btn pri" id="sscheck">확인하기</button>
+  <div class="muted" style="margin-top:6px">한 번 확인한 선크림은 기록에 남아서 다음부턴 고르기만 하면 돼요.</div>
+  <div class="muted" style="margin-top:12px">제품에 종류가 적혀 있으면 바로 골라도 돼요.</div>
+  <div class="row2"><button class="btn" data-ss="inorg">무기자차</button><button class="btn" data-ss="org">유기자차</button><button class="btn" data-ss="mix">혼합자차</button></div>
+ </div>
+ <button class="btn" id="ssedit" style="display:none">다른 선크림으로 바꾸기</button>
+ </details>
 </div>
 
 <!-- 날씨 자세히 + 위치 -->
@@ -149,14 +246,14 @@ canvas{width:100%;display:block}
  <div class="ch"><b>날씨 자세히</b><button class="btn sm" id="locbtn">📍 -</button></div>
  <div id="locpanel" style="display:none;margin-bottom:12px">
   <button class="btn pri" id="gpsbtn" style="margin:0 0 10px">📍 내 위치 자동으로 (GPS)</button>
-  <div class="muted" style="margin-bottom:10px">GPS 페이지에 잠깐 다녀와요. 핫스팟 인터넷이 켜져 있어야 해요.<br>또는 아래 지도에서 직접 골라도 돼요.</div>
+  <div class="muted" style="margin-bottom:10px">GPS 페이지에 잠깐 다녀와요. 인터넷이 필요해요.<br>또는 아래 지도에서 직접 골라도 돼요.</div>
   <div id="mapbox" style="display:none">
    <div id="map"></div>
    <div class="muted" id="mapmsg" style="margin-top:8px">지도에서 원하는 곳을 눌러 주세요.</div>
    <div class="row2"><button class="btn" id="mapno">닫기</button><button class="btn pri" id="mapok" disabled>이 위치로 정하기</button></div>
   </div>
   <div id="mapfail" style="display:none">
-   <div class="muted">지도를 불러오지 못했어요. 핫스팟 인터넷이 켜져 있는지 확인해 주세요. 우선 가까운 도시를 골라도 돼요.</div>
+   <div class="muted">지도를 불러오지 못했어요. 인터넷이 되는지 확인해 주세요. 우선 가까운 도시를 골라도 돼요.</div>
    <div class="cities" id="cities"></div>
   </div>
   <div class="muted" id="maploading">지도 불러오는 중…</div>
@@ -166,20 +263,28 @@ canvas{width:100%;display:block}
   <div class="stat"><div class="k">비 올 확률</div><div class="v" id="wpop">-</div></div>
   <div class="stat"><div class="k">예보 UV (지금)</div><div class="v" id="wuv">-</div><div class="s" id="wuvc"></div></div>
   <div class="stat"><div class="k">예보 UV (오늘 최고)</div><div class="v" id="wuvm">-</div></div>
+  <div class="stat"><div class="k">미세먼지 (PM10)</div><div class="v" id="pm10">-</div><div class="s" id="pm10s">-</div></div>
+  <div class="stat"><div class="k">초미세먼지 (PM2.5)</div><div class="v" id="pm25">-</div><div class="s" id="pm25s">-</div></div>
  </div>
+ <div class="muted" style="margin-top:8px" id="dusttip"></div>
  <div class="muted" style="margin-top:8px" id="wsrc"></div>
- <div class="src" style="margin-top:4px">날씨 <a href="https://open-meteo.com/">Open-Meteo.com</a> · 동네 이름 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</div>
+ <div class="src" style="margin-top:4px">날씨·대기질 <a href="https://open-meteo.com/">Open-Meteo.com</a> · 대기질 예측 <a href="https://atmosphere.copernicus.eu/">Copernicus(CAMS)</a> · 동네 이름 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</div>
 </div>
 
-<!-- 최근 1분 -->
-<div class="card">
- <div class="ch"><b>최근 1분</b><span id="mv">- mV</span></div>
- <canvas id="cv" style="height:80px"></canvas>
-</div>
 
 <!-- 센서 설정 -->
 <div class="card">
  <div class="ch"><b>⚙️ 센서 설정</b></div>
+ <div style="font-size:14px;font-weight:600">연결·선 상태</div>
+ <div class="muted" style="margin-top:4px">선을 살짝 건드려 보면서 값이 튀는지 확인할 수 있어요. 납땜 전엔 흔들릴 수 있어요.</div>
+ <div class="grid" style="margin-top:10px">
+  <div class="stat"><div class="k">선 접촉</div><div class="v" id="cst">-</div><div class="s" id="csp">값 흔들림 -</div></div>
+  <div class="stat"><div class="k">와이파이</div><div class="v" id="nst">-</div><div class="s" id="nsub">-</div></div>
+ </div>
+ <button class="btn" data-led style="margin-bottom:8px">💡 보드 불빛(LED) 보는 법</button>
+ <div class="stat" style="margin-bottom:8px"><div class="k">집 와이파이에 붙는 데 걸린 시간</div><div class="v" id="ctv" style="font-size:20px">-</div><div class="s" id="cts">기록을 불러오는 중</div></div>
+ <button class="btn" id="aptest" style="margin-bottom:4px">🌳 밖 모드 시험 (5분)</button>
+ <div class="muted" id="aptestmsg" style="margin-bottom:16px">집에서도 밖에서처럼 'UV-Meter' 와이파이로 바꿔 봐요. 5분 뒤 아무도 안 붙어 있으면 집 와이파이로 돌아와요.</div>
  <div style="font-size:14px;font-weight:600">해 높이 보정</div>
  <div class="muted" style="margin-top:4px">이 센서는 피부를 태우는 UVB만 따로 재지 못해요. 해가 낮은 아침·저녁·겨울엔 UVB가 크게 줄어서, 해 높이에 맞춰 값을 줄이거나 늘려요.</div>
  <div class="grid" style="margin-top:10px">
@@ -198,10 +303,10 @@ canvas{width:100%;display:block}
  <div class="muted" style="margin-top:6px" id="zeromsg"></div>
 </div>
 
-<div class="foot muted">이 기기의 값은 공장 보정이 안 된 센서의 참고용 측정값이에요.<br>
+<div class="foot muted">이 기기의 값은 공장 보정이 되지 않은 센서의 참고용 측정값입니다.<br>
  <span class="src">
  날씨 정보: <a href="https://open-meteo.com/">Open-Meteo.com</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 라이선스.
- 화면에는 값을 반올림하고 시간별로 요약해서 보여줘요.<br>
+ 화면에는 값을 반올림하고 시간별로 요약하여 표시합니다.<br>
  지도·동네 이름: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a> 라이선스<br>
  지도 표시: <a href="https://leafletjs.com/">Leaflet</a> (BSD-2)</span></div>
 </div>
@@ -213,13 +318,16 @@ canvas{width:100%;display:block}
  <div>가짜 센서 전압(원래 값): <b id="simv">450</b> mV <span class="muted">(1500 넘으면 센서 이상 표시)</span></div>
  <label><input type="checkbox" id="auto" checked> 값이 조금씩 흔들리게</label>
  <label><input type="checkbox" id="lost"> XIAO 연결 끊김 상태</label>
+ <label><input type="checkbox" id="lostpw"> 끊긴 동안 전원이 꺼졌던 걸로</label>
+ <label><input type="checkbox" id="loose"> 센서 선 접촉 불량 흉내</label>
+ <label><input type="checkbox" id="weak"> 와이파이 신호 약하게</label>
+ <label><input type="checkbox" id="fast"> 선크림 타이머 빠르게 (1분 → 1초)</label>
  <label><input type="checkbox" id="tov"> 기온 직접 정하기 (옷차림 테스트)</label>
  <input type="range" id="tsim" min="-10" max="35" value="20">
  <div>테스트 기온: <b id="tsimv">20</b>℃</div>
  <label><input type="checkbox" id="hov"> 해 높이 직접 정하기 (보정 테스트)</label>
  <input type="range" id="esim" min="0" max="80" value="30">
  <div>테스트 해 높이: <b id="esimv">30</b>°</div>
- <label><input type="checkbox" id="fast"> 선크림 타이머를 10초로</label>
 </div>
 
 <script>
@@ -241,7 +349,7 @@ async function getJSON(url, opt = {}, ms = 6000){ const ac = new AbortController
 
 // ---------- 단계별 안내 ----------
 const LV = [
- [2,'낮음','#22c55e','걱정 없이 밖에서 활동해도 좋아요.',['🕶️ 눈부시면 선글라스']],
+ [2,'낮음','#22c55e','걱정 없이 밖에서 활동해도 좋아요.',['🙂 따로 챙길 건 없어요']],
  [5,'보통','#eab308','2~3시간 넘게 밖에 있으면 피부가 탈 수 있어요. 선크림을 챙기세요.',['🧴 선크림','🧢 모자','🕶️ 선글라스']],
  [7,'높음','#f97316','1~2시간이면 피부가 탈 수 있어요. 모자와 선크림은 꼭!',['🧴 선크림','🧢 모자','🕶️ 선글라스','🌳 그늘 이용']],
  [10,'매우 높음','#ef4444','수십 분 만에도 피부가 탈 수 있어요. 한낮엔 그늘로 피하세요.',['🧴 선크림','🧢 챙 넓은 모자','🕶️ 선글라스','👕 얇은 긴소매','☂️ 양산']],
@@ -300,13 +408,77 @@ $('mAdj').onclick = () => setMode('adj'); $('mRaw').onclick = () => setMode('raw
 // ---------- 측정값 가져오기 ----------
 async function getData(){
  if (!DEMO) return getJSON('/data', {}, 3000);
- if ($('lost').checked) throw new Error('lost');
- let raw = +$('sim').value; if ($('auto').checked) raw = Math.max(0, raw + (Math.random()-.5)*30);
- return {mv: Math.max(0, raw - demoZero), raw, zero: demoZero};
+ if ($('lost').checked) { if ($('lostpw').checked) demoBoot = Date.now(); throw new Error('lost'); }
+ let raw = +$('sim').value, sp = 12 + Math.random()*10; if ($('auto').checked) raw = Math.max(0, raw + (Math.random()-.5)*30);
+ if ($('loose').checked) { sp = 200 + Math.random()*1200; if (Math.random() < .5) raw = Math.random()*2000; }
+ demoShake = ((demoShake << 1) | (sp > 150 ? 1 : 0)) & 0x3FF;
+ const loose = demoShake.toString(2).split('1').length - 1 >= 3 ? 1 : 0;
+ return {mv: Math.max(0, raw - demoZero), raw, zero: demoZero, sp, loose,
+  up: Math.round((Date.now() - demoBoot)/1000), net: 'hotspot', rssi: $('weak').checked ? -82 : -52};
+}
+let demoBoot = Date.now() - 600e3, demoShake = 0;
+
+// ---------- 연결·선 상태 ----------
+const NETNAME = {hotspot: '아이폰 핫스팟', home: '집 와이파이', ap: 'UV-Meter 와이파이(실외)'};
+const sig = r => !r ? ['-', ''] : r > -60 ? ['좋음', '#22c55e'] : r > -75 ? ['보통', '#eab308'] : ['약함', '#f59e0b'];
+function linkInfo(d){
+ const loose = !!d.loose;
+ $('cst').textContent = d.loose == null ? '-' : loose ? '불안정' : '안정';
+ $('cst').style.color = loose ? '#f59e0b' : '#22c55e';
+ $('csp').textContent = d.sp == null ? '값 흔들림 -' : `값 흔들림 ${Math.round(d.sp)} mV (50 아래면 안정)`;
+ const [sl, sc] = sig(d.rssi);
+ $('nst').textContent = d.net === 'ap' ? '비상용' : sl; $('nst').style.color = d.net === 'ap' ? '#e2e8f0' : sc;
+ $('nsub').textContent = d.net ? NETNAME[d.net] + (d.rssi ? ` · ${d.rssi} dBm` : '') : '-';
+ return loose;
+}
+
+// 끊김 원인 안내: 화면만으로는 '전원 꺼짐'과 '다른 와이파이'를 구분할 수 없어서 LED를 함께 봐요.
+// 다시 연결되면 측정기가 켜진 지 얼마나 됐는지(up)로 그동안 전원이 꺼졌었는지 알려줘요.
+let downSince = 0, diagUntil = 0;
+const LEDGUIDE = `XIAO의 <b>작은 주황색 LED</b>를 봐 주세요.<br>
+⚫ <b>꺼짐</b>: 전원 문제예요. 보조배터리가 꺼졌거나 케이블이 빠졌는지 확인해 주세요.<br>
+🟠 <b>계속 켜짐</b>: 측정기가 와이파이를 찾는 중이에요. 10초쯤 기다려 주세요.<br>
+🟠 <b>1초 간격 깜빡</b>: 밖(실외) 모드예요. 폰을 'UV-Meter' 와이파이에 연결해 주세요.<br>
+✨ <b>2초마다 반짝</b>: 측정기는 정상이에요. 폰이 측정기와 같은 와이파이(집 와이파이 또는 UV-Meter)에 연결돼 있는지 확인해 주세요.`;
+// LED 안내 창: 맨 위 상태 표시나 센서 설정의 버튼을 누르면 열려요
+function openLed(){
+ $('lednow').innerHTML = downSince ? '📡 지금은 측정기와 연결이 끊겨 있어요. 보드 불빛을 보고 위에서 같은 걸 찾아 주세요.'
+  : !last ? '' : last.net === 'ap' ? '지금 보드는 <b>🟠 1초마다 깜빡</b>이고 있을 거예요 (비상용 모드).'
+  : last.loose ? '지금 보드는 <b>✨✨ 두 번씩 반짝</b>이고 있을 거예요 (선 확인 필요).'
+  : '지금 보드는 <b>✨ 2초마다 한 번 반짝</b>이고 있을 거예요 (정상).';
+ $('ledsheet').style.display = '';
+}
+document.querySelectorAll('[data-led]').forEach(b => b.onclick = openLed);
+$('ledclose').onclick = () => $('ledsheet').style.display = 'none';
+$('ledsheet').onclick = e => { if (e.target === $('ledsheet')) $('ledsheet').style.display = 'none'; };
+
+function diagDown(){
+ if (!downSince) downSince = Date.now();
+ const s = Math.round((Date.now() - downSince)/1000);
+ if (s < 4) return;
+ $('diag').style.display = 'block';
+ $('diag').innerHTML = `📡 <b>측정기와 연결이 끊겼어요</b> (${s}초째)<br>` + LEDGUIDE
+  + `<br><button class="btn" data-led2 style="margin-top:8px">💡 그림으로 크게 보기</button>`;
+ $('diag').querySelector('[data-led2]').onclick = openLed;
+}
+function diagUp(d){
+ if (downSince) {
+  const gone = Date.now() - downSince; downSince = 0;
+  if (gone >= 4000) {
+   const s = Math.round(gone/1000);
+   $('diag').innerHTML = d.up != null && d.up*1000 < gone + 3000
+    ? `🔌 <b>측정기 전원이 꺼졌다가 다시 켜졌어요.</b> (${s}초 끊김)<br>보조배터리가 저절로 꺼졌거나 케이블이 흔들렸을 수 있어요.`
+    : `📶 <b>와이파이가 ${s}초 동안 끊겼다가 돌아왔어요.</b> 측정기 전원은 계속 켜져 있었어요.`
+      + (sig(d.rssi)[0] === '약함' ? '<br>신호가 약해요. 폰과 측정기를 가까이 두세요.' : '');
+   $('diag').style.display = 'block'; diagUntil = Date.now() + 20000; return;
+  }
+ }
+ if (Date.now() > diagUntil) $('diag').style.display = 'none';
 }
 
 // ---------- 화면 그리기 ----------
 function render(d){
+ const loose = linkInfo(d);
  const c = calc(d.mv), bad = d.mv > 1500;
  const shown = MODE === 'adj' ? c.adj : c.raw, uv = Math.round(shown);
  const l = lvOf(uv);
@@ -317,7 +489,9 @@ function render(d){
   $('warn').innerHTML = '⚠️ 센서 값이 비정상적으로 높아요 (' + Math.round(d.mv) + 'mV).<br>노랑 선(D10)이 주황 선(3V3)에 닿았거나 선이 헐거운지 확인해 주세요.';
   $('tip').textContent = ''; $('chips').innerHTML = '';
  } else {
-  $('warn').style.display = 'none';
+  $('warn').style.display = loose ? 'block' : 'none';
+  if (loose) $('warn').innerHTML = '🔌 <b>센서 선 접촉이 불안정해요.</b> 값이 계속 튀고 있어서 오늘 기록에는 넣지 않아요.<br>'
+   + '초록(GND)·주황(3V3)·노랑(D10) 선이 헐겁지 않은지 눌러 보세요. 납땜하면 해결돼요.';
   document.documentElement.style.setProperty('--c', l[2]);
   $('arc').style.stroke = l[2]; $('arc').style.strokeDashoffset = 377 * (1 - Math.min(shown, 11) / 11);
   $('uv').textContent = uv; $('lv').textContent = l[1]; $('tip').textContent = l[3];
@@ -337,38 +511,243 @@ function render(d){
  $('calbtn').disabled = !canCal;
  $('calmsg').textContent = CAL !== 1 ? `맞춘 배율 ${CAL.toFixed(2)}배 적용 중` :
    (canCal ? '지금 맞출 수 있어요. 맑은지 확인하고 눌러 주세요.' : '해가 20° 이상이고 날씨 정보가 있을 때 맞출 수 있어요.');
- return {c, bad};
+ return {c, bad, loose};
 }
 
 // ---------- 오늘 기록 (보정값 기준, 폰에 저장) ----------
-function record(uv){
+// 관리 모드: 🔥 탐 방지 = 보정값(UV 지수, UVB 중심) 기준
+//           🌤️ UVA 포함 = 원본(UVA+UVB 그대로) 기준
+let CMODE = S.getItem('cmode') || 'burn';
+function setCMode(m){ CMODE = m; S.setItem('cmode', m);
+ $('cBurn').classList.toggle('on', m === 'burn'); $('cPig').classList.toggle('on', m === 'pig'); record(null); }
+$('cBurn').onclick = () => setCMode('burn'); $('cPig').onclick = () => setCMode('pig');
+
+function record(uv, raw = null){
  let d = getJ('uvday', null); if (!d || d.date !== today()) d = {date: today(), max: -1, maxAt: 0, dose: 0, last: 0};
+ d.rmax ??= -1; d.rmaxAt ??= 0; d.rdose ??= 0;
  const now = Date.now(), dt = d.last ? Math.min((now - d.last)/1000, 5) : 0;
- if (uv !== null) { d.dose += uv * 0.025 * dt; const r = Math.round(uv); if (r > d.max) { d.max = r; d.maxAt = now; } }
+ if (uv !== null) {
+  d.dose += uv * 0.025 * dt; const r = Math.round(uv); if (r > d.max) { d.max = r; d.maxAt = now; }
+  if (raw !== null) { d.rdose += raw * 0.025 * dt; const q = Math.round(raw); if (q > d.rmax) { d.rmax = q; d.rmaxAt = now; } }
+ }
  d.last = now; setJ('uvday', d);
- $('mx').textContent = d.max < 0 ? '-' : d.max;
- $('mxt').textContent = d.max < 0 ? '아직 기록 없음' : hm(d.maxAt) + ' 기록';
- const sed = d.dose / 100;
+ const pig = CMODE === 'pig', mx = pig ? d.rmax : d.max, at = pig ? d.rmaxAt : d.maxAt;
+ const sed = (pig ? d.rdose : d.dose) / 100;
+ $('mx').textContent = mx < 0 ? '-' : mx;
+ $('mxt').textContent = mx < 0 ? '아직 기록 없음' : hm(at) + ' 기록' + (pig ? ' (원본)' : '');
  $('dose').textContent = sed.toFixed(1);
  $('doseb').style.width = Math.min(sed/4, 1)*100 + '%';
- $('dosetip').textContent = sed >= 2 ? '피부가 붉어질 수 있는 양에 가까워졌어요. 그늘에서 쉬어 가세요.' : '보통 피부는 약 2~3 SED부터 붉어질 수 있어요.';
+ if (pig) {
+  $('dosek').textContent = '받은 자외선 양 (UVA 포함)'; $('doseu').textContent = '원본 기준 누적 (참고값)';
+  $('dosetip').textContent = sed >= 1 ? '오늘 UVA를 꽤 많이 받았어요. 선크림을 덧바르고 그늘을 이용해 주세요.'
+   : 'UV 지수가 낮은 아침·저녁·흐린 날에도 UVA는 쌓여요. 낮게 유지할수록 좋아요.';
+  $('dosebase').textContent = '이 페이지를 열어 둔 동안만 쌓여요. 원본(가중치 없는 UVA+UVB) 기준이에요.';
+ } else {
+  $('dosek').textContent = '받은 자외선 양'; $('doseu').textContent = 'SED (참고값)';
+  $('dosetip').textContent = sed >= 2 ? '피부가 붉어질 수 있는 양에 가까워졌어요. 그늘에서 쉬어 가세요.' : '보통 피부는 약 2~3 SED부터 붉어질 수 있어요.';
+  $('dosebase').textContent = '이 페이지를 열어 둔 동안만 쌓여요. 기록은 보정값(UV 지수) 기준이에요.';
+ }
 }
 $('reset').onclick = () => { S.removeItem('uvday'); record(null); };
+setCMode(CMODE);
 
-// ---------- 선크림 타이머 ----------
-const sunDur = () => DEMO && $('fast').checked ? 10e3 : 2*3600e3;
-$('sunbtn').onclick = () => { S.setItem('sunAt', Date.now()); sunTick(); };
-function sunTick(){
- const at = +S.getItem('sunAt') || 0;
- if (!at) { $('suns').textContent = '아직 안 발랐어요'; $('sunb').style.width = '0'; return; }
- const left = at + sunDur() - Date.now();
- if (left <= 0) { $('suns').innerHTML = '<span class="due">다시 바를 시간이에요!</span>'; $('sunb').style.width = '100%'; return; }
- const s = Math.ceil(left/1000), h = Math.floor(s/3600), m = Math.floor(s%3600/60), sec = s%60;
- $('suns').textContent = (h ? h+'시간 ' : '') + (h||m ? m+'분 ' : '') + (h ? '' : sec+'초 ') + '남음';
- $('sunb').style.width = (1 - left/sunDur())*100 + '%';
+// ---------- UVA 안내 · 창가/실내 감지 ----------
+// 창가·실내: 낮인데 예보보다 훨씬 약하게(35% 미만) 잡히면서 빛은 들어올 때.
+//   유리창은 UVB는 대부분 막지만 UVA는 상당히 통과해요.
+// UVA 안내: UV 지수(보정)는 낮은데 원본은 1 이상일 때 - 아침·저녁·겨울에 흔해요.
+function uvaNote(c, skip){
+ let msg = '';
+ if (!skip && c.raw >= 0.3) {
+  const fc = W ? W.uv : 0;   // 지금 시각의 예보 UV 지수
+  if (c.el > 10 && fc >= 2 && c.adj < fc * 0.35)
+   msg = `🪟 <b>실내나 창가, 그늘로 보여요.</b> 예보(${Math.round(fc)})보다 훨씬 약하게 잡혀요.<br>유리창은 UVB는 대부분 막지만 <b>UVA는 통과</b>해요. 창가에 오래 있을 땐 선크림을 발라 주세요.`;
+  else if (c.adj < 2.5 && c.raw >= 1)
+   msg = `🟤 <b>UV 지수는 낮아도 UVA는 있어요.</b> 탈 걱정은 적지만, 피부 노화·색소 침착에는 영향을 줄 수 있어요.`;
+ }
+ $('note').style.display = msg ? '' : 'none'; if (msg) $('note').innerHTML = msg;
 }
 
-// ---------- 날씨 (폰이 핫스팟 인터넷으로 직접 가져와요) ----------
+// ---------- 내 선크림 확인 (전성분으로 무기·유기·혼합 판별) ----------
+// [종류, 보여줄 이름, 찾을 이름들...]  i = 무기(물리), o = 유기(화학)
+const FILTERS = [
+ ['i','징크옥사이드','징크옥사이드','산화아연','zincoxide'],
+ ['i','티타늄디옥사이드','티타늄디옥사이드','이산화티타늄','titaniumdioxide'],
+ ['o','에틸헥실메톡시신나메이트','에틸헥실메톡시신나메이트','옥티녹세이트','ethylhexylmethoxycinnamate','octinoxate','octylmethoxycinnamate'],
+ ['o','호모살레이트','호모살레이트','homosalate'],
+ ['o','옥토크릴렌','옥토크릴렌','octocrylene'],
+ ['o','부틸메톡시디벤조일메탄(아보벤존)','부틸메톡시디벤조일메탄','아보벤존','butylmethoxydibenzoylmethane','avobenzone'],
+ ['o','에틸헥실살리실레이트','에틸헥실살리실레이트','옥티살레이트','ethylhexylsalicylate','octisalate'],
+ ['o','에틸헥실트리아존','에틸헥실트리아존','ethylhexyltriazone'],
+ ['o','디에틸헥실부타미도트리아존','디에틸헥실부타미도트리아존','diethylhexylbutamidotriazone'],
+ ['o','비스-에틸헥실옥시페놀메톡시페닐트리아진','비스에틸헥실옥시페놀메톡시페닐트리아진','베모트리지놀','bisethylhexyloxyphenolmethoxyphenyltriazine','bemotrizinol'],
+ ['o','디에틸아미노하이드록시벤조일헥실벤조에이트','디에틸아미노하이드록시벤조일헥실벤조에이트','diethylaminohydroxybenzoylhexylbenzoate'],
+ ['o','메틸렌비스-벤조트리아졸릴테트라메틸부틸페놀','메틸렌비스벤조트리아졸릴테트라메틸부틸페놀','methylenebisbenzotriazolyltetramethylbutylphenol','bisoctrizole'],
+ ['o','드로메트리졸트리실록산','드로메트리졸트리실록산','drometrizoletrisiloxane'],
+ ['o','테레프탈릴리덴디캠퍼설포닉애시드','테레프탈릴리덴디캠퍼설포닉애시드','terephthalylidenedicamphorsulfonicacid','ecamsule'],
+ ['o','페닐벤즈이미다졸설포닉애시드','페닐벤즈이미다졸설포닉애시드','phenylbenzimidazolesulfonicacid','ensulizole'],
+ ['o','디소듐페닐디벤즈이미다졸테트라설포네이트','디소듐페닐디벤즈이미다졸테트라설포네이트','disodiumphenyldibenzimidazoletetrasulfonate'],
+ ['o','트리스-비페닐트리아진','트리스비페닐트리아진','trisbiphenyltriazine'],
+ ['o','폴리실리콘-15','폴리실리콘15','polysilicone15'],
+ ['o','벤조페논-3(옥시벤존)','벤조페논3','옥시벤존','benzophenone3','oxybenzone'],
+ ['o','벤조페논-4','벤조페논4','benzophenone4','sulisobenzone'],
+ ['o','벤조페논-8','벤조페논8','benzophenone8','dioxybenzone'],
+ ['o','이소아밀p-메톡시신나메이트','이소아밀p메톡시신나메이트','이소아밀메톡시신나메이트','isoamylpmethoxycinnamate','amiloxate'],
+ ['o','4-메틸벤질리덴캠퍼','4메틸벤질리덴캠퍼','4methylbenzylidenecamphor','enzacamene'],
+ ['o','시녹세이트','시녹세이트','cinoxate'],
+ ['o','멘틸안트라닐레이트','멘틸안트라닐레이트','menthylanthranilate','meradimate'],
+ ['o','드로메트리졸','드로메트리졸','drometrizole'],
+];
+// 표기 차이(에칠/에틸 등)와 띄어쓰기·하이픈을 없애고, 성분 사이 구분은 | 로
+const ssNorm = s => s.toLowerCase().replace(/에칠/g,'에틸').replace(/메칠/g,'메틸').replace(/애씨드|에씨드|에시드/g,'애시드')
+ .replace(/[,，;\n\r·•\/]+/g,'|').replace(/[\s\-‐–—'"’()\[\]{}.:]/g,'');
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function ssAnalyze(text){
+ let t = ssNorm(text); const found = [];
+ // 긴 이름부터 찾아서 '드로메트리졸'이 '드로메트리졸트리실록산' 안에서 또 잡히지 않게
+ const keys = FILTERS.flatMap(f => f.slice(2).map(k => [k, f])).sort((a,b) => b[0].length - a[0].length);
+ for (const [k, f] of keys) if (t.includes(k)) { t = t.split(k).join('#'); if (!found.includes(f)) found.push(f); }
+ const hasI = found.some(f => f[0]==='i'), hasO = found.some(f => f[0]==='o');
+ return {found, type: hasI && hasO ? 'mix' : hasI ? 'inorg' : hasO ? 'org' : 'none',
+  tiOnly: hasI && hasO && !found.some(f => f[1]==='징크옥사이드')};
+}
+const SS_INFO = {
+ inorg: ['무기자차','#22c55e','바르고 나서 바로 효과가 나기 시작해요.','하얗게 뜨지 않게 문질러 바르다 보면 얇아지는 곳이 생겨요. 빈틈없이 넉넉히 펴 발라 주세요.'],
+ org:   ['유기자차','#f97316','나가기 15~20분 전에 발라 주세요.','피부에 차단막이 고르게 자리 잡는 데 시간이 걸려요.'],
+ mix:   ['혼합자차','#eab308','나가기 15분쯤 전에 발라 주세요.','무기 성분은 바로 막아 주지만 유기 성분이 자리 잡는 데 시간이 걸려요.'],
+};
+function ssType(){ const d = getJ('sunscreen', null); if (!d) return null;
+ return d.manual || ssAnalyze(d.ing).type; }
+function ssShow(){
+ const d = getJ('sunscreen', null);
+ if (d && !getJ('sunlist', []).length) setJ('sunlist', [d]);   // 예전 버전에서 저장한 것도 기록에 넣기
+ ssHist();
+ $('ssform').style.display = d ? 'none' : ''; $('ssedit').style.display = d ? '' : 'none';
+ $('ssres').style.display = d ? '' : 'none'; $('sstype').textContent = '';
+ const ty = ssType(), info = SS_INFO[ty];
+ $('sssum').textContent = info ? `내 선크림: ${d.name ? d.name + ' · ' : ''}${info[0]} · ${ssRate(d)} (바꾸려면 누르기)` : '내 선크림 종류 정하기 (기다리는 시간이 달라져요)';
+ sunTick();
+ if (!d) return;
+ const r = d.manual ? {found: [], type: d.manual} : ssAnalyze(d.ing);
+ const paLow = !d.pa || d.pa.length < 6;   // PA++++ 가 아니면
+ const name = (d.name ? `<div class="muted">${esc(d.name)}</div>` : '')
+  + `<div class="items" style="margin:6px 0 4px"><span class="chip">☀️ ${d.spf || 'SPF 모름'} <span class="muted">(타는 것·UVB)</span></span>`
+  + `<span class="chip">🟤 ${d.pa || 'PA 모름'} <span class="muted">(색소·노화·UVA)</span></span></div>`
+  + (paLow ? `<div class="muted">UVA까지 잘 막으려면 <b>PA++++</b> 제품이 좋아요.</div>` : '');
+ if (r.type === 'none') { $('ssres').innerHTML = name + `<div class="big">차단 성분을 못 찾았어요</div><div class="wait">전성분 전체를 붙여넣었는지 확인해 주세요. 앞쪽 몇 줄만 붙이면 빠질 수 있어요.</div>`; return; }
+ const [label, col, when, why] = SS_INFO[r.type];
+ $('sstype').innerHTML = `<span class="badge" style="color:${col}">${label}</span>`;
+ const list = ['i','o'].map(k => { const fs = r.found.filter(f => f[0]===k); if (!fs.length) return '';
+  return `<div class="muted" style="margin-top:8px">${k==='i'?'무기 성분':'유기 성분'}</div><div class="items" style="margin-top:4px">${fs.map(f => `<span class="chip">${f[1]}</span>`).join('')}</div>`; }).join('');
+ $('ssres').innerHTML = name + `<div class="big" style="color:${col}">${label}</div>`
+  + `<div class="wait">⏱️ <b>${when}</b> ${why}</div>`
+  + (r.tiOnly ? `<div class="muted" style="margin-top:6px">티타늄디옥사이드는 색을 내려고 조금만 넣기도 해요. 그럴 땐 사실상 유기자차에 가까워요.</div>` : '')
+  + list
+  + `<div class="wait">🔁 어떤 선크림이든 밖에 있을 땐 2시간마다, 땀을 흘리거나 물놀이 후엔 바로 다시 발라 주세요.</div>`
+  + `<div class="muted" style="margin-top:6px">${d.manual ? '직접 고른 종류로 안내해요.' : '성분 이름으로 판별한 참고용이에요.'}</div>`;
+}
+// 지난 선크림 기록: 등록한 선크림을 최대 10개까지 폰에 남겨서 다시 고를 수 있게 해요
+const ssLabel = d => d.name || (d.manual ? '이름 없는 선크림' : '이름 없는 선크림 (성분 입력)');
+function ssSave(d){
+ d.at = Date.now(); setJ('sunscreen', d);
+ const key = x => (x.name || '') + '|' + (x.manual || x.ing || '');
+ const list = getJ('sunlist', []).filter(x => key(x) !== key(d));
+ list.unshift(d); setJ('sunlist', list.slice(0, 10)); ssShow();
+}
+function ssHist(){
+ const list = getJ('sunlist', []);
+ $('sshist').style.display = list.length ? '' : 'none';
+ $('sshlist').innerHTML = list.map((x, i) => { const t = SS_INFO[x.manual || ssAnalyze(x.ing).type];
+  return `<button class="chip" data-hi="${i}" style="color:${t ? t[1] : '#94a3b8'};cursor:pointer">${esc(ssLabel(x))} · ${t ? t[0] : '모름'} · ${ssRate(x)}</button>`; }).join('')
+  + `<button class="chip" id="sshclr" style="color:#64748b;cursor:pointer">기록 지우기</button>`;
+ document.querySelectorAll('[data-hi]').forEach(b => b.onclick = () => ssSave(getJ('sunlist', [])[+b.dataset.hi]));
+ $('sshclr').onclick = () => { if (confirm('지난 선크림 기록을 모두 지울까요?')) { S.removeItem('sunlist'); ssHist(); } };
+}
+// SPF(UVB 차단)·PA(UVA 차단): 고른 값이 없으면 이름·붙여넣은 글에서 찾아봐요 (예: "SPF50+ PA++++")
+function ssForm(extra){
+ const name = $('ssname').value.trim(), txt = name + ' ' + (extra.ing || '');
+ const m1 = txt.match(/SPF\s*(\d{2})\s*(\+)?/i), m2 = txt.match(/PA\s*(\+{1,4})/i);
+ return Object.assign({name, ing: '',
+  spf: $('ssspf').value || (m1 ? 'SPF' + m1[1] + (m1[2] || '') : ''),
+  pa:  $('sspa').value  || (m2 ? 'PA' + m2[1] : '')}, extra);
+}
+const ssRate = d => `${d.spf || 'SPF ?'} · ${d.pa || 'PA ?'}`;
+document.querySelectorAll('[data-ss]').forEach(b => b.onclick = () => ssSave(ssForm({manual: b.dataset.ss})));
+$('sscheck').onclick = () => { const ing = $('ssing').value.trim();
+ if (!ing) { $('ssing').focus(); $('ssing').placeholder = '전성분을 먼저 붙여넣어 주세요'; return; }
+ ssSave(ssForm({ing})); };
+$('ssedit').onclick = () => { $('ssname').value = ''; $('ssing').value = ''; $('ssspf').value = ''; $('sspa').value = '';
+ S.removeItem('sunscreen'); ssShow(); };
+// 구글 검색 결과("제품명 전성분")를 새 창으로 열어 주기만 해요 (내용을 가져오지 않아요, 키도 필요 없어요)
+$('ssgo').onclick = () => { const q = $('ssname').value.trim();
+ if (!q) { $('ssname').focus(); $('ssname').placeholder = '제품 이름을 먼저 적어 주세요'; return; }
+ window.open('https://www.google.com/search?q=' + encodeURIComponent(q + ' 전성분'), '_blank'); };
+
+// ---------- 선크림 타이머 ----------
+// 바른 시각을 폰에 저장해서, 앱을 껐다 켜도 이어서 계산해요.
+//   1단계: 차단막이 자리 잡을 때까지 기다리기 (무기 0분 · 혼합 15분 · 유기 20분 · 모름 15분)
+//   2단계: 외출 OK, 덧바를 때까지 2시간 카운트다운
+//   3단계: 다시 바를 시간
+const WAIT_MIN = {inorg: 0, mix: 15, org: 20};
+const REAPPLY = 2*3600e3;
+const speed = () => DEMO && $('fast') && $('fast').checked ? 60 : 1;   // 미리보기: 1분 → 1초
+const fmt = ms => { const s = Math.max(0, Math.ceil(ms/1000)), h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60;
+ return (h ? h + ':' + String(m).padStart(2,'0') : String(m).padStart(2,'0')) + ':' + String(x).padStart(2,'0'); };
+$('sunbtn').onclick = () => {
+ const ty = ssType();
+ setJ('sun', {at: Date.now(), wait: (WAIT_MIN[ty] ?? 15) * 60e3, type: ty || 'unknown'}); sunTick();
+};
+$('sunoff').onclick = () => { S.removeItem('sun'); sunTick(); };
+$('sunpill').onclick = () => $('suncard').scrollIntoView({behavior: 'smooth', block: 'center'});
+function sunTick(){
+ const s = getJ('sun', null), pill = $('sunpill'), arc = $('tarc');
+ $('sunoff').style.display = s ? '' : 'none';
+ if (!s) {
+  $('tnum').textContent = '--:--'; $('tlbl').textContent = '아직 안 발랐어요'; $('sunalert').style.display = 'none';
+  $('tmsg').textContent = '선크림을 바르고 아래 버튼을 눌러 주세요.'; $('tmsg').style.color = '';
+  const w = WAIT_MIN[ssType()];
+  $('tsub').textContent = w == null ? '종류를 모르면 15분을 기다려요.' : w ? `내 선크림은 바르고 ${w}분 뒤에 나가면 돼요.` : '내 선크림은 바르고 바로 나가도 돼요.';
+  arc.style.strokeDashoffset = 0; arc.style.stroke = '#334155'; pill.style.display = 'none';
+  $('sunbtn').textContent = '방금 발랐어요'; return;
+ }
+ const el = (Date.now() - s.at) * speed();
+ let left, total, col, msg, lbl, pillTxt, sub, blink = false;
+ if (el < s.wait) {                              // 1단계: 기다리는 중
+  left = s.wait - el; total = s.wait; col = '#f97316';
+  lbl = '외출까지'; msg = '⏳ 차단막이 자리 잡는 중이에요';
+  pillTxt = `⏳ 외출까지 ${fmt(left/speed())}`;
+  sub = `${hm(s.at + s.wait/speed())}부터 나가도 돼요.`;
+ } else if (el < s.wait + REAPPLY) {             // 2단계: 외출 OK
+  left = s.wait + REAPPLY - el; total = REAPPLY; col = '#22c55e';
+  lbl = '덧바르기까지'; msg = '✅ 이제 외출해도 돼요!';
+  pillTxt = `✅ 외출 OK · 덧바르기 ${fmt(left/speed())}`;
+  sub = `${hm(s.at + (s.wait + REAPPLY)/speed())}에 다시 발라 주세요. 땀이나 물에 젖으면 더 일찍 발라요.`;
+ } else {                                        // 3단계: 다시 바르기
+  left = 0; total = 1; col = '#ef4444'; blink = true;
+  lbl = '시간 됐어요'; msg = '🔁 다시 바를 시간이에요!';
+  pillTxt = '🔁 선크림 다시 바를 시간!'; sub = '다시 바르고 버튼을 눌러 주세요.';
+ }
+ $('tnum').textContent = blink ? '00:00' : fmt(left/speed()); $('tlbl').textContent = lbl;
+ $('tmsg').textContent = msg; $('tmsg').style.color = col; $('tsub').textContent = sub;
+ arc.style.stroke = col; arc.style.strokeDashoffset = 402 * (1 - left/total);   // 시간이 갈수록 링이 줄어요
+ pill.style.display = ''; pill.textContent = pillTxt; pill.style.background = col;
+ $('sunbtn').textContent = '방금 다시 발랐어요';
+ // 단계가 바뀌면 화면 위에 큰 알림 카드 (닫기 전까지 그대로, 깜빡이지 않아요)
+ const stage = blink ? 3 : el < s.wait ? 1 : 2;
+ const A = stage === 3 ? ['🔁', '선크림 다시 바를 시간이에요', '바른 지 2시간이 지났어요. 다시 바르고 아래 버튼을 눌러 주세요.', '방금 다시 발랐어요', '#ef4444']
+  : stage === 2 && s.wait > 0 ? ['✅', '이제 외출해도 돼요!', `선크림이 자리 잡았어요. ${hm(s.at + (s.wait + REAPPLY)/speed())}에 다시 바르면 돼요.`, '확인', '#22c55e'] : null;
+ const box = $('sunalert');
+ if (!A || (s.closed || 0) >= stage) { box.style.display = 'none'; return; }
+ box.style.display = ''; box.style.setProperty('--ac', A[4]);
+ $('aic').textContent = A[0]; $('att').textContent = A[1]; $('asub').textContent = A[2]; $('abtn').textContent = A[3];
+ box.dataset.stage = stage;
+}
+const closeAlert = () => { const s = getJ('sun', null); if (s) { s.closed = +$('sunalert').dataset.stage; setJ('sun', s); } sunTick(); };
+$('ax').onclick = closeAlert;
+$('abtn').onclick = () => $('sunalert').dataset.stage === '3' ? $('sunbtn').click() : closeAlert();
+setInterval(sunTick, 1000);
+ssShow();
+
+// ---------- 날씨 (폰이 인터넷으로 직접 가져와요) ----------
 const WX = c => c===0?['☀️','맑음']:c<=2?['🌤️','구름 조금']:c===3?['☁️','흐림']:c<=48?['🌫️','안개']:c<=57?['🌦️','이슬비']:
  c<=67?['🌧️','비']:c<=77?['🌨️','눈']:c<=82?['🌧️','소나기']:c<=86?['🌨️','눈 소나기']:['⛈️','뇌우'];
 function sampleW(){ const hours = [...Array(24).keys()];
@@ -393,12 +772,42 @@ async function loadWeather(){
   if (DEMO && (!W || W.sample)) W = sampleW();
   else if (W) W.stale = true;
  }
- drawWeather();
+ drawWeather(); loadDust();
 }
+
+// ---------- 미세먼지 (Open-Meteo 대기질, 키 필요 없음) ----------
+// 등급은 우리나라 환경부 기준 (㎍/㎥)
+//   PM10 : 좋음 0~30 · 보통 31~80 · 나쁨 81~150 · 매우 나쁨 151~
+//   PM2.5: 좋음 0~15 · 보통 16~35 · 나쁨 36~75  · 매우 나쁨 76~
+let D = getJ('dust', null);
+const DG = [['좋음','#3b82f6'],['보통','#22c55e'],['나쁨','#f59e0b'],['매우 나쁨','#ef4444']];
+const grade = (v, cut) => v == null ? null : DG[cut.filter(c => v > c).length];
+const g10 = v => grade(v, [30, 80, 150]), g25 = v => grade(v, [15, 35, 75]);
+async function loadDust(){
+ const url = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${LOC.lat}&longitude=${LOC.lon}`
+  + `&current=pm10,pm2_5&timezone=auto`;
+ try { const j = await getJSON(url);
+  D = {pm10: j.current.pm10, pm25: j.current.pm2_5, at: Date.now()}; setJ('dust', D);
+ } catch (e) { if (DEMO && !D) D = {pm10: 42, pm25: 21, at: Date.now(), sample: true}; else if (D) D.stale = true; }
+ drawDust();
+}
+function drawDust(){
+ if (!D) { $('dust1').textContent = ''; ['pm10','pm25','pm10s','pm25s'].forEach(k => $(k).textContent = '-'); $('dusttip').textContent = ''; return; }
+ const a = g10(D.pm10), b = g25(D.pm25);
+ $('pm10').textContent = Math.round(D.pm10); $('pm25').textContent = Math.round(D.pm25);
+ $('pm10s').innerHTML = `<b style="color:${a[1]}">${a[0]}</b> · ㎍/㎥`; $('pm25s').innerHTML = `<b style="color:${b[1]}">${b[0]}</b> · ㎍/㎥`;
+ $('dust1').innerHTML = `미세 <b style="color:${a[1]}">${a[0]}</b> · 초미세 <b style="color:${b[1]}">${b[0]}</b>`;
+ const worst = Math.max(DG.indexOf(a), DG.indexOf(b));
+ $('dusttip').textContent = (worst >= 3 ? '😷 공기가 매우 나빠요. 바깥 활동을 줄이고 KF94 마스크를 써 주세요.'
+  : worst === 2 ? '😷 공기가 나빠요. 오래 밖에 있을 땐 마스크를 써 주세요.'
+  : '🙂 공기는 괜찮아요.') + ' (예측 모델 값이라 측정소 실측과 다를 수 있어요)'
+  + (D.stale ? ' · 지금은 인터넷이 안 돼서 저장된 정보예요' : '');
+}
+drawDust();
 const ago = t => { const m = Math.round((Date.now() - t)/60000); return m < 1 ? '방금' : m < 60 ? m + '분 전' : Math.round(m/60) + '시간 전'; };
 function drawWeather(){
  if (!W) {
-  $('wic').textContent = '🌐'; $('wt').textContent = '-'; $('wd').textContent = '날씨 정보 없음'; $('wpop2').textContent = '핫스팟 인터넷이 필요해요';
+  $('wic').textContent = '🌐'; $('wt').textContent = '-'; $('wd').textContent = '날씨 정보 없음'; $('wpop2').textContent = '인터넷(LTE·와이파이)이 필요해요';
   ['wmm','wpop','wuv','wuvm'].forEach(k => $(k).textContent = '-');
   $('wsrc').textContent = '인터넷에 연결되면 날씨를 가져와요.'; $('strong').textContent = '날씨 정보가 있으면 보여드려요.';
   outfit(); return;
@@ -441,20 +850,32 @@ function drawHours(){
 }
 
 // ---------- 옷차림 (기온 구간은 일반적인 관례 기준) ----------
+// [이 온도 이상, 구간 이름, 색, [그림, 옷]...]
+const OUTFITS = [
+ [28,'28↑','#ef4444',[['🎽','민소매'],['👕','반팔'],['🩳','반바지']]],
+ [23,'23~27','#f97316',[['👕','반팔'],['👔','얇은 셔츠'],['👖','면바지']]],
+ [20,'20~22','#eab308',[['🧶','얇은 가디건'],['👚','긴팔 티'],['👖','면바지']]],
+ [17,'17~19','#84cc16',[['🧶','얇은 니트'],['👚','맨투맨'],['👖','청바지']]],
+ [12,'12~16','#22c55e',[['🧥','자켓'],['🧶','가디건'],['👖','청바지']]],
+ [9,'9~11','#06b6d4',[['🧥','트렌치코트'],['🧥','야상'],['🧶','니트']]],
+ [5,'5~8','#3b82f6',[['🧥','코트'],['👕','히트텍'],['🧶','니트']]],
+ [-99,'4↓','#8b5cf6',[['🧥','패딩'],['🧣','목도리'],['🧤','장갑']]],
+];
 function outfit(){
- if (!W) { $('of').textContent = '날씨 정보가 있으면 추천해 드려요.'; $('ofi').innerHTML = ''; $('ofeel').textContent = ''; return; }
+ if (!W) { $('of').innerHTML = '<div class="msg">날씨 정보가 있으면 추천해 드려요.</div>'; $('ofband').innerHTML = ''; $('ofi').innerHTML = ''; $('ofeel').textContent = ''; return; }
  const t = DEMO && $('tov').checked ? +$('tsim').value : W.feel;
  const uv = last && last.mv <= 1500 ? calc(last.mv).adj : W.uv;
- const base = t>=28?'민소매, 반팔, 반바지':t>=23?'반팔, 얇은 셔츠, 면바지':t>=20?'얇은 가디건, 긴팔 티':
-  t>=17?'얇은 니트, 맨투맨':t>=12?'자켓, 가디건, 청바지':t>=9?'트렌치코트, 야상':t>=5?'코트, 히트텍, 니트':'패딩, 목도리, 장갑';
+ const rt = Math.round(t), cur = OUTFITS.find(o => rt >= o[0]);
+ $('of').innerHTML = cur[3].map(([e,n]) => `<div><span class="e">${e}</span>${n}</div>`).join('');
+ // 기온표: 추운 쪽이 왼쪽
+ $('ofband').innerHTML = [...OUTFITS].reverse().map(o => `<div class="${o===cur?'on':''}" style="${o===cur?`border-top-color:${o[2]}`:''}">${o[1]}</div>`).join('');
  const extra = [];
  if (uv >= 2.5) extra.push('🧴 선크림');
  if (uv >= 5.5) extra.push('🧢 모자', '🕶️ 선글라스');
  if (uv >= 7.5) extra.push('👕 얇은 긴소매');
  if (W.pop >= 50) extra.push('☂️ 우산');
  if (t <= 4) extra.push('🧤 방한용품');
- $('ofeel').textContent = `체감 ${Math.round(t)}℃`;
- $('of').textContent = base;
+ $('ofeel').textContent = `체감 ${rt}℃`;
  $('ofi').innerHTML = extra.map(x => `<span class="chip">${x}</span>`).join('') || '<span class="muted">추가로 챙길 건 없어요</span>';
 }
 
@@ -538,6 +959,25 @@ $('calbtn').onclick = () => {
  CAL = clamp(W.uvClear / base, 0.5, 2); S.setItem('cal', CAL); render(last);
 };
 $('calreset').onclick = () => { CAL = 1; S.removeItem('cal'); if (last) render(last); };
+// 집 와이파이 연결 시간 기록 (보드가 켜질 때·밖에서 돌아올 때마다 재서 최근 20번을 저장해 둬요)
+async function loadStats(){
+ let s;
+ try { s = DEMO ? {ct: [1.42, 1.18, 2.05, 1.31], wait: 8} : await (await fetch('/stats', {cache: 'no-store'})).json(); }
+ catch (e) { $('cts').textContent = '측정기에 연결되면 보여드려요.'; return; }
+ if (!s.ct.length) { $('ctv').textContent = '-'; $('cts').textContent = '아직 기록이 없어요. 보드를 몇 번 켜고 나면 쌓여요.'; return; }
+ const avg = s.ct.reduce((a, b) => a + b, 0) / s.ct.length, mx = Math.max(...s.ct);
+ $('ctv').textContent = `평균 ${avg.toFixed(1)}초 · 최대 ${mx.toFixed(1)}초`;
+ $('cts').innerHTML = `최근 ${s.ct.length}번: ${s.ct.slice(0, 8).map(v => v.toFixed(1)).join(', ')}${s.ct.length > 8 ? ' …' : ''}<br>`
+  + `지금은 켤 때 최대 ${s.wait}초 기다린 뒤 UV-Meter 와이파이를 켜요.`;
+}
+loadStats(); setInterval(loadStats, 60000);
+$('aptest').onclick = async () => {
+ if (!confirm("측정기가 5분 동안 'UV-Meter' 와이파이로 바뀌어요.\n폰 설정 → Wi-Fi에서 UV-Meter를 고른 뒤 이 화면으로 돌아오세요. 시작할까요?")) return;
+ $('aptestmsg').textContent = '바꾸는 중…';
+ try { if (!DEMO) await fetch('/aptest', {method: 'POST'});
+  $('aptestmsg').innerHTML = "✅ 바뀌었어요. 폰 <b>설정 → Wi-Fi → UV-Meter</b>에 연결하고 이 화면으로 돌아오세요. 주소는 그대로예요.";
+ } catch (e) { $('aptestmsg').textContent = '측정기에 연결되지 않았어요.'; }
+};
 async function zero(reset){
  $('zeromsg').textContent = '처리 중…';
  if (DEMO) { demoZero = reset ? 0 : +$('sim').value; return; }
@@ -548,26 +988,46 @@ async function zero(reset){
 }
 $('zerobtn').onclick = () => zero(false); $('zeroreset').onclick = () => zero(true);
 
+// 새로고침 버튼: 홈 화면 앱에는 주소창·당겨서 새로고침이 없어서 따로 만들었어요 (기록·선크림·타이머는 폰에 저장돼 그대로예요)
+$('reload').onclick = () => { $('reload').textContent = '…'; location.reload(); };
+
 // ---------- 최근 1분 그래프 ----------
+// 세로축을 최근 1분 값 범위에 맞춰 자동 확대 (1~100 mV 같은 작은 변화도 잘 보이게)
 const H = [];
-function draw(col){ const cv = $('cv'), g = cv.getContext('2d'), w = cv.width = cv.clientWidth*2, h = cv.height = 160; g.clearRect(0,0,w,h);
- if (H.length < 2) return; g.beginPath();
- H.forEach((v,i) => { const x = i/59*w, y = h-5-(Math.min(v,11)/11)*(h-10); i ? g.lineTo(x,y) : g.moveTo(x,y); });
+function niceTop(v){ const steps = [10,20,50,100,200,300,500,750,1000,1500,2000,3000];
+ return steps.find(s => s >= v) || Math.ceil(v/500)*500; }
+function draw(col){ const cv = $('cv'), g = cv.getContext('2d'), w = cv.width = cv.clientWidth*2, h = cv.height = 240; g.clearRect(0,0,w,h);
+ if (H.length < 2) return;
+ const lo = Math.min(...H), hi = Math.max(...H);
+ // 위쪽: 최댓값보다 살짝 높은 깔끔한 숫자 / 아래쪽: 값이 크고 변화가 작으면 0이 아닌 데서 시작해 확대
+ let top = niceTop(hi * 1.15 + 1), bot = 0;
+ if (lo > 50 && hi - lo < lo * 0.6) { const span = niceTop((hi - lo) * 1.6 + 10); bot = Math.max(0, Math.floor((lo - span*0.25) / 10) * 10); top = bot + span; }
+ const L = 70, pad = 14, Y = v => h - pad - (v - bot) / (top - bot) * (h - pad*2);
+ // 눈금선 3줄 + 숫자
+ g.font = '22px -apple-system,sans-serif'; g.fillStyle = '#64748b'; g.strokeStyle = '#334155'; g.lineWidth = 1;
+ [bot, (bot + top) / 2, top].forEach(v => { const y = Y(v); g.beginPath(); g.moveTo(L, y); g.lineTo(w, y); g.stroke();
+  g.fillText(Math.round(v), 0, Math.min(Math.max(y + 7, 20), h - 2)); });
+ g.beginPath();
+ H.forEach((v,i) => { const x = L + i/59*(w - L), y = Y(v); i ? g.lineTo(x,y) : g.moveTo(x,y); });
  g.strokeStyle = col; g.lineWidth = 4; g.lineJoin = 'round'; g.stroke(); }
 
 // ---------- 1초마다 ----------
 async function tick(){
- $('clock').textContent = hm(Date.now()); sunTick();
+ $('clock').textContent = hm(Date.now());
  try {
   const d = await getData(); last = d;
-  const {c, bad} = render(d);
+  const {c, bad, loose} = render(d);
   const v = MODE === 'adj' ? c.adj : c.raw;
-  if (!bad) { H.push(v); if (H.length > 60) H.shift(); }
-  draw(bad ? '#f59e0b' : lvColor(v));
-  record(bad ? null : c.adj); outfit();
-  $('st').className = 'dot'; $('stt').textContent = '측정 중';
+  if (!bad) { H.push(Math.max(0, d.mv - (d.zero || 0))); if (H.length > 60) H.shift(); }
+  draw(bad || loose ? '#f59e0b' : lvColor(v));
+  record(bad || loose ? null : c.adj, c.raw); outfit();
+  uvaNote(c, bad || loose);
+  diagUp(d);
+  const weak = d.net !== 'ap' && sig(d.rssi)[0] === '약함';
+  $('st').className = 'dot'; $('stt').textContent = loose ? '측정 중 · 선 확인' : weak ? '측정 중 · 신호 약함' : '측정 중';
  } catch (e) {
   $('st').className = 'dot off'; $('stt').textContent = '기기 연결 끊김'; $('lv').textContent = '연결 끊김';
+  diagDown(); $('note').style.display = 'none';
  }
 }
 

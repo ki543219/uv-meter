@@ -27,7 +27,7 @@ p{font-size:14px;line-height:1.6;color:#94a3b8}
 // 돌아갈 주소: 측정기(같은 와이파이 안의 주소)만 허용해요
 const q = new URLSearchParams(location.search).get('back') || '';
 const OK = /^http:\/\/([a-z0-9-]+\.local|192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})(:\d+)?$/i;
-const BACK = OK.test(q) ? q : 'http://uv-meter.local';
+const BACK = OK.test(q) ? q : 'http://192.168.0.200';
 const msg = t => document.getElementById('msg').textContent = t;
 document.getElementById('back').onclick = () => location.href = BACK + '/';
 document.getElementById('go').onclick = () => {
